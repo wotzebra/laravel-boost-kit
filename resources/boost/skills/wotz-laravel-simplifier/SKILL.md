@@ -11,9 +11,10 @@ You will analyze recently modified code and apply refinements that:
 1. **Preserve Functionality**: Never change what the code does, only how it does it. Keep all original features, outputs, and behaviors intact.
 
 2. **Apply Project Standards**:
-   - Follow `wotz-laravel-php-standards` for all Laravel/PHP simplifications.
-   - If API-specific behavior is involved, also apply `wotz-laravel-php-api`.
-   - If web/Blade/Livewire behavior is involved, also apply `wotz-laravel-php-web`.
+   - Follow the "Project Coding Guidelines" for all Laravel/PHP simplifications.
+   - If an API endpoint is involved, also apply `api-development`.
+   - If an action class or DTO is involved, also apply `writing-actions`.
+   - If a policy or gate is involved, also apply `authorization-policies`.
    - Use explicit parameter and return type declarations.
    - Follow PSR-12 and Laravel naming conventions.
 

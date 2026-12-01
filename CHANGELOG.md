@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Add writing-actions skill
+- Add authorization-policies skill
+
+### Changed
+- Redundant comments are not allowed; code must explain itself
+- No class constants for values that are used once
+- Form requests: no shared rule traits, no generated rules, no attribute-array methods, never pass `validated()` on
+- No actions for a few lines that are used once, and no near-duplicate actions
+- No business logic methods on models
+- No columns that only repeat other data for searching
+- No classes with only static methods; use a facade
+- Policies are not invoked with `->can()` on a route; state-based rules belong in the policy
+- Test data comes from factories and faker; one test file per endpoint
+- Use `propaganistas/laravel-phone` for phone numbers
+- Ask whether a widely used package should be used before building a feature yourself
+
+### Fixed
+- Action classes use the `execute` method and are run with `run()`, not a `create` method
+- Controller method for a single resource is `show`, not `view`
+- DTO is built with a static `from{FormRequestName}()` method on the DTO and a `DTO()` method on the form request
+- Policies may be invoked in the controller when a route has no form request
+- Syntax of the `#[CurrentUser]` attribute
+- PHPUnit guidelines were also shown in projects that use Pest
+- References to skills that do not exist in the simplifier skill
+
 ## [0.5.0] - 2026-03-24
 
 ### Changed

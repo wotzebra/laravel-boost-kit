@@ -1,6 +1,6 @@
 ---
 name: api-development
-description: Implement an API endpoint based on a Swagger/OpenAPI specification from start to finish, including routing, controller, request validation, resources, and tests.
+description: Implements an API endpoint based on a Swagger/OpenAPI specification from start to finish, including routing, controller, request validation, resources, and tests. Use when the user asks to "add an endpoint", "implement this API call", "build the route for", "change the response of" or "update the endpoint", or refers to an operation in resources/swagger. Do not use for web pages, Livewire components or console commands.
 ---
 
 # API Development
@@ -28,9 +28,9 @@ Implementing or adjusting an API endpoint involves following steps:
 - Define the route in `routes/api.php` with the correct HTTP method and URL path. If the api endpoint is not part of the main api (e.g. integration-api), then define the route in the separate routes file that maches the name of the api (e.g. `routes/integration-api.php`).
 - Create a Controller method that corresponds to the endpoint. The controller name should match the route (e.g. `ChatMessageController` for `/chat/{chat}/messages` route). The controller method name should be one of the following based on HTTP verb of the route and what is returned in the response: `index`, `show`, `store()`, `update()`, or `destroy()`. If the endpoint requires authentication, use `#[CurrentUser] User $user` to access the authenticated user instead of `$request->user()`. The Controller should have thin logic, delegating complex operations to Actions.
 - Create a Form Request class for validating incoming requests based on the OpenAPI schema. The Form Request should be named similar to the controller method it corresponds to (e.g. `StoreChatMessageRequest` for `ChatMessageController@store`). Use array-based validation rules and include helper methods for computed values.
-- Create a Policy class if the endpoint requires authorization. Define methods that correspond to the actions (e.g., `view()`, `create()`, `update()`, `delete()`) and implement the necessary logic to allow or deny access based on the authenticated user and the resource.
-- Conditionally create a DTO class if the request body has 4+ fields or nested objects. The DTO should use constructor property promotion and include the authenticated user if applicable. The DTO should also have a static `from{FormRequest}()` method to create an instance from the Form Request.
-- Conditionally create an Action class for complex write operations (POST/PUT/PATCH/DELETE with business logic). The Action should extend `Wotz\EnhancedActions\Action` and use the `#[DatabaseTransaction]` attribute.
+- Create a Policy class if the endpoint requires authorization. Define methods that correspond to the actions (e.g., `view()`, `create()`, `update()`, `delete()`) and implement the necessary logic to allow or deny access based on the authenticated user and the resource. Activate the `authorization-policies` skill for the shape of a policy method and for where to invoke it.
+- Conditionally create a DTO class if the request body has 4+ fields or nested objects. The DTO should use constructor property promotion and include the authenticated user if applicable. The DTO should also have a static `from{FormRequest}()` method to create an instance from the Form Request, and the Form Request a `DTO()` method that calls it.
+- Conditionally create an Action class for complex write operations (POST/PUT/PATCH/DELETE with business logic). The Action should extend `Wotz\EnhancedActions\Action`, have a single public `execute()` method, use the `#[DatabaseTransaction]` attribute and be executed with `::run()`. Activate the `writing-actions` skill before writing it.
 - Create the necessary API Resource classes if the endpoint returns JSON data. The API Resource should format dates as ISO 8601 using `->format('c')` method, use `->whenLoaded()` for relationships, use `->when()` for conditional attributes, and cast numeric types appropriately.
 
 ### Step 3: Write PHPUnit Tests:
