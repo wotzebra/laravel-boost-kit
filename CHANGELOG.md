@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.7.0] - 2026-12-01
 
 ### Added
 - Add writing-actions skill
@@ -32,6 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Syntax of the `#[CurrentUser]` attribute
 - PHPUnit guidelines were also shown in projects that use Pest
 - References to skills that do not exist in the simplifier skill
+
+## [0.6.0] - 2026-11-09
+
+### Added
+- Add speeding-up-laravel-tests skill
 
 ## [0.5.0] - 2026-03-24
 
