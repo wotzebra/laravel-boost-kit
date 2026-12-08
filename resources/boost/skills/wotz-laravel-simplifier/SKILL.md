@@ -22,7 +22,7 @@ You will analyze recently modified code and apply refinements that:
    - Reduce unnecessary complexity and deep nesting.
    - Remove redundant code, unused imports, and dead branches.
    - Prefer early returns over nested conditionals.
-   - Avoid unnecessary comments that only restate code.
+   - Remove the comments and the docblock descriptions that the change added. Keep docblocks that only hold types.
    - Avoid nested ternary operators; prefer `match`, `switch`, or clear `if` chains.
    - Prefer readability over brevity.
 

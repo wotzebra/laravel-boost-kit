@@ -160,7 +160,7 @@ $goal = CreateGoal::run($request->DTO());
 - Map DTO properties to columns one by one (`'end_date' => $data->endDate`). Do not spread or cast the DTO to an array.
 - Put the unhappy path first and return early.
 - Extract steps into `protected` methods below `execute()`. Never `private`.
-- No comments that restate the code. Name the action, its arguments and its protected methods so the flow reads without them. Only comment a reason the code can not show.
+- No comments. Name the action, its arguments and its protected methods so the flow reads without them. The reason for a step goes in the name of its test and in the commit message.
 - No class constant for a value that is used once. Write the value where it is used.
 - Run another action with `OtherAction::run(...)`.
 - Work that must see the committed data, or that another process will pick up, goes in `DB::afterCommit(fn () => ...)`: recalculating an aggregate, updating a search index, dispatching a job. Without it, the work runs inside the open transaction and is not undone when the transaction rolls back.

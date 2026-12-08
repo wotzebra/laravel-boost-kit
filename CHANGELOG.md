@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- One class per type: an enum returns the class of each case, and that class decides what differs per type
+
+### Changed
+- No comments at all, apart from one line with a link above a workaround; docblocks hold types only
+- The simplifier removes the comments and docblock descriptions that a change added
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
