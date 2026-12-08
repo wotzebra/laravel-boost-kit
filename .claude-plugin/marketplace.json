@@ -1,0 +1,14 @@
+{
+    "name": "wotz",
+    "description": "Claude Code plugins from Who Owns The Zebra",
+    "owner": {
+        "name": "Who Owns The Zebra"
+    },
+    "plugins": [
+        {
+            "name": "laravel-boost-kit",
+            "source": "./",
+            "description": "Laravel & PHP skills used by Who Owns The Zebra"
+        }
+    ]
+}
