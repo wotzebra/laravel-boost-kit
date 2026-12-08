@@ -189,95 +189,49 @@ $query->withoutGlobalScopes();
 
 ### One class per type
 
-- When one flow runs for several types (a search over clients, artworks and artists, a filter per field, an export per format), give every type its own class. Do not write one class with a branch per type, and do not describe the types in a config array or a list of value objects.
-- The class of a type decides everything that differs per type: its model, its query, the relations it loads, who may use it and the API resource that shapes its output. The controller and the class that runs the flow hold none of that.
-- Define what every type must do in an interface in a `Contracts` folder. Put what the types share in an abstract class that implements the interface and asks its children for the parts that differ through abstract methods.
+- When one flow runs for several types (a search over several models, a filter per field, a report per subject), give every type its own class. Do not write one class with a branch per type, and do not describe the types in a config array or a list of value objects.
+- The class of a type decides everything that differs per type: what it reads, who may use it and what it returns. The controller and the class that runs the flow hold none of that.
+- Define what every type must do in an interface in a `Contracts` folder. When the types share code, put it in an abstract class that implements the interface and asks its children for the parts that differ through abstract methods.
 - The types are the cases of an enum. A method on the enum returns the class of each case with a `match`, so a case without a class fails at once. Do not build the class name from a string and do not register the classes in a service provider.
-- The class that runs the flow loops over the cases of the enum. Adding a type is then one case, one class and what that class points to. No other class changes.
-- Every type shapes its output with its own API resource. Do not force the types into one shared shape (`title`, `subtitle`): a type that has a photo or a date returns it, and the frontend renders each type with its own component.
-- Do not call a method of one type on a `class-string<Model>` in the shared class (`$this->model()::search($term)`): static analysis can not follow it. Let the class of the type make the call (`Client::search($term)`).
+- The class that runs the flow loops over the cases of the enum. Adding a type is then one case and one class. No other class changes.
+- Every type decides its own output. Do not force the types into one shared shape: a type that has more to show returns it, with its own API resource when the output is JSON.
+- Do not call a method that only some classes have on a `class-string` in the shared class: static analysis can not follow it. Let the class of the type make the call.
 
 ```php
-enum SearchGroup: string
+enum ReportType: string
 {
-    case Clients = 'clients';
-    case Artworks = 'artworks';
+    case Sales = 'sales';
+    case Stock = 'stock';
 
-    public function source(): SearchSource
+    public function report(): Report
     {
         return match ($this) {
-            self::Clients => new ClientSearchSource,
-            self::Artworks => new ArtworkSearchSource,
+            self::Sales => new SalesReport,
+            self::Stock => new StockReport,
         };
     }
 }
 
-interface SearchSource
+interface Report
 {
     public function isAvailableTo(User $user): bool;
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<string, mixed>
      */
-    public function search(string $term, int $limit): array;
+    public function data(): array;
 }
 
-abstract class ScoutSearchSource implements SearchSource
+class ReportOverview
 {
     /**
-     * @return class-string<Model>
+     * @return list<ReportType>
      */
-    abstract protected function model(): string;
-
-    /**
-     * @return ScoutBuilder<covariant Model>
-     */
-    abstract protected function matching(string $term): ScoutBuilder;
-
-    /**
-     * @return class-string<JsonResource>
-     */
-    abstract protected function resource(): string;
-
-    public function isAvailableTo(User $user): bool
-    {
-        return $user->can('viewAny', $this->model());
-    }
-
-    public function search(string $term, int $limit): array
-    {
-        return $this->resource()::collection($this->matching($term)->take($limit)->get())->resolve();
-    }
-}
-
-class ClientSearchSource extends ScoutSearchSource
-{
-    protected function model(): string
-    {
-        return Client::class;
-    }
-
-    protected function matching(string $term): ScoutBuilder
-    {
-        return Client::search($term);
-    }
-
-    protected function resource(): string
-    {
-        return ClientSearchResultResource::class;
-    }
-}
-
-class GlobalSearch
-{
-    /**
-     * @return list<SearchGroup>
-     */
-    public function groupsFor(User $user): array
+    public function availableTo(User $user): array
     {
         return array_values(array_filter(
-            SearchGroup::cases(),
-            fn (SearchGroup $group): bool => $group->source()->isAvailableTo($user),
+            ReportType::cases(),
+            fn (ReportType $type): bool => $type->report()->isAvailableTo($user),
         ));
     }
 }

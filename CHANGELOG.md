@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- One class per type: an enum returns the class of each case, and that class decides its model, query, access and resource
+- One class per type: an enum returns the class of each case, and that class decides what differs per type
 
 ### Changed
 - No comments at all, apart from one line with a link above a workaround; docblocks hold types only
