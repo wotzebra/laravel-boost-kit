@@ -1,6 +1,6 @@
 ---
 name: wotz-laravel-simplifier
-description: Simplifies and refines PHP/Laravel code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise.
+description: Simplifies and refines PHP/Laravel code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise. Use when a feature is finished, before it is committed or put up for review, and when code becomes convoluted: deep nesting, long methods, conditions that are hard to follow or logic that repeats.
 model: opus
 ---
 

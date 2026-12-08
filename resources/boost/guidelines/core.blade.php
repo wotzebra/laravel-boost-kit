@@ -332,3 +332,8 @@ public function it_can_assert_that_user_can_update_its_name()
 # Authorization
 
 - IMPORTANT: Activate `authorization-policies` every time you need to create, change, invoke or test a policy or gate in the Laravel application.
+
+# Simplifying
+
+- IMPORTANT: Activate `wotz-laravel-simplifier` every time you finish a feature, before it is committed or put up for review, to tidy the code that the feature changed.
+- Also activate `wotz-laravel-simplifier` as soon as the code you are writing becomes convoluted: deep nesting, long methods, conditions that are hard to follow or logic that repeats.

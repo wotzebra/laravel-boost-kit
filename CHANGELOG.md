@@ -5,10 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [Unreleased]
 
 ### Added
 - Add releasing skill: detects whether a project releases with git flow or with `bump`, then runs that flow
+
+### Changed
+- Run the simplifier when a feature is finished and when code becomes convoluted
 
 ## [0.8.0] - 2026-12-08
 
