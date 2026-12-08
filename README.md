@@ -27,6 +27,43 @@ To keep the installed guidelines and skills up to date, add the following comman
 php artisan boost:update
 ```
 
+## Claude Code plugin
+
+The skills are also available as a Claude Code plugin, so you can use them outside a Laravel project or in a project without Boost. The guidelines are not part of the plugin, since they depend on Boost.
+
+Add the marketplace and install the plugin from within Claude Code:
+
+```
+/plugin marketplace add wotzebra/laravel-boost-kit
+/plugin install laravel-boost-kit@wotz
+```
+
+Pull in new skills and changes with:
+
+```
+/plugin marketplace update wotz
+```
+
+To enable the plugin for a whole team, add this to a shared `settings.json`:
+
+```json
+{
+    "extraKnownMarketplaces": {
+        "wotz": {
+            "source": {
+                "source": "github",
+                "repo": "wotzebra/laravel-boost-kit"
+            }
+        }
+    },
+    "enabledPlugins": {
+        "laravel-boost-kit@wotz": true
+    }
+}
+```
+
+In a project that also installs the skills through Boost, each skill shows up twice. Skip the skills during `boost:install` there, or leave the plugin disabled for that project.
+
 ## Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for recent changes.

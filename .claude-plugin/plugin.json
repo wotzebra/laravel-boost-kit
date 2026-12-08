@@ -1,0 +1,11 @@
+{
+    "name": "laravel-boost-kit",
+    "description": "Laravel & PHP skills used by Who Owns The Zebra",
+    "author": {
+        "name": "Who Owns The Zebra"
+    },
+    "homepage": "https://github.com/wotzebra/laravel-boost-kit",
+    "repository": "https://github.com/wotzebra/laravel-boost-kit",
+    "license": "MIT",
+    "skills": "./resources/boost/skills/"
+}
