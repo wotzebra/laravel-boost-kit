@@ -83,22 +83,41 @@ if ($conditionA &&
 
 ### Comments
 
-- Redundant comments are not allowed. Never write a comment or docblock that restates what the code already says. The code must explain itself: use descriptive names, small methods and early returns instead of a comment.
-- Only write a comment when the reason for the code cannot be read from the code itself (a business rule, a workaround, a non-obvious consequence). Such a comment explains why, never what.
-- Since PHP 8.0, do not use docblocks when type hints communicate intent. Only use docblocks to add meaningful explanation or indicate thrown exceptions (`@throws`).
+- Do not write comments. This applies to every file: PHP, JavaScript, TypeScript, Vue, Blade, config and tests.
+- A reason belongs somewhere else:
+    - What the code does: in the names of the classes, methods and variables.
+    - Why a rule exists: in the name of the test that proves it (e.g. `test('a client number does not match a neighbouring number')`).
+    - Why the change was made: in the commit message and the pull request description.
+- A comment is never the place to explain your change to the reviewer.
+- Only one comment is allowed: a single line above a workaround for a bug in a dependency or an external system, with a link to the issue. Without a link there is no comment.
+- A docblock holds types only, and only types that the signature can not express (`@return list<string>`, `@param class-string<Model> $model`, array shapes, `@throws`, `@@method` on a facade). No description text and no summary line.
+- When you edit a file, do not add comments to match the ones that are already there.
 
 ```php
 // BAD: restates the code.
-
 // Update the name of the selected user.
 $user->update(['name' => $name]);
 
-// GOOD: explains a reason that the code can not show.
+// BAD: explains a decision. This belongs in a test name and the commit message.
+// In the order a match counts: a name before a number. Without typos on numbers,
+// so client 50123 does not also give 50124.
+'allowTyposOnNumericTokens' => false,
 
-// If a validation exception is thrown while validating the entry data, then we will add
-// the field id to this list of unsaved field ids. That way all the valid entries can
-// be saved and the user can be informed which field entries could not be saved.
-$unsavedFieldIds[] = $field->id;
+// BAD: a docblock with a description.
+/**
+ * What the search window finds a client on.
+ *
+ * @return array<string, mixed>
+ */
+
+// GOOD: types only.
+/**
+ * @return array<string, mixed>
+ */
+
+// GOOD: a workaround with a link.
+// https://github.com/vendor/package/issues/123
+$query->withoutGlobalScopes();
 ```
 
 ### Constants
@@ -167,6 +186,102 @@ $unsavedFieldIds[] = $field->id;
 - Do not create a second action that does almost the same as an existing one. Extend the existing action with an argument instead.
 - Use the `wotz/laravel-enhanced-actions` package to create action classes. An action class extends `Wotz\EnhancedActions\Action`, has a single public method named `execute` and is executed with the static `run()` method (e.g. `CreateChatMessage::run($data)`).
 - Actions must only use provided data. Never access `auth()->user()` inside an action, pass the user as argument instead. Never access the request inside an action, pass the request data as argument(s) instead (or create a DTO for the request data).
+
+### One class per type
+
+- When one flow runs for several types (a search over clients, artworks and artists, a filter per field, an export per format), give every type its own class. Do not write one class with a branch per type, and do not describe the types in a config array or a list of value objects.
+- The class of a type decides everything that differs per type: its model, its query, the relations it loads, who may use it and the API resource that shapes its output. The controller and the class that runs the flow hold none of that.
+- Define what every type must do in an interface in a `Contracts` folder. Put what the types share in an abstract class that implements the interface and asks its children for the parts that differ through abstract methods.
+- The types are the cases of an enum. A method on the enum returns the class of each case with a `match`, so a case without a class fails at once. Do not build the class name from a string and do not register the classes in a service provider.
+- The class that runs the flow loops over the cases of the enum. Adding a type is then one case, one class and what that class points to. No other class changes.
+- Every type shapes its output with its own API resource. Do not force the types into one shared shape (`title`, `subtitle`): a type that has a photo or a date returns it, and the frontend renders each type with its own component.
+- Do not call a method of one type on a `class-string<Model>` in the shared class (`$this->model()::search($term)`): static analysis can not follow it. Let the class of the type make the call (`Client::search($term)`).
+
+```php
+enum SearchGroup: string
+{
+    case Clients = 'clients';
+    case Artworks = 'artworks';
+
+    public function source(): SearchSource
+    {
+        return match ($this) {
+            self::Clients => new ClientSearchSource,
+            self::Artworks => new ArtworkSearchSource,
+        };
+    }
+}
+
+interface SearchSource
+{
+    public function isAvailableTo(User $user): bool;
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function search(string $term, int $limit): array;
+}
+
+abstract class ScoutSearchSource implements SearchSource
+{
+    /**
+     * @return class-string<Model>
+     */
+    abstract protected function model(): string;
+
+    /**
+     * @return ScoutBuilder<covariant Model>
+     */
+    abstract protected function matching(string $term): ScoutBuilder;
+
+    /**
+     * @return class-string<JsonResource>
+     */
+    abstract protected function resource(): string;
+
+    public function isAvailableTo(User $user): bool
+    {
+        return $user->can('viewAny', $this->model());
+    }
+
+    public function search(string $term, int $limit): array
+    {
+        return $this->resource()::collection($this->matching($term)->take($limit)->get())->resolve();
+    }
+}
+
+class ClientSearchSource extends ScoutSearchSource
+{
+    protected function model(): string
+    {
+        return Client::class;
+    }
+
+    protected function matching(string $term): ScoutBuilder
+    {
+        return Client::search($term);
+    }
+
+    protected function resource(): string
+    {
+        return ClientSearchResultResource::class;
+    }
+}
+
+class GlobalSearch
+{
+    /**
+     * @return list<SearchGroup>
+     */
+    public function groupsFor(User $user): array
+    {
+        return array_values(array_filter(
+            SearchGroup::cases(),
+            fn (SearchGroup $group): bool => $group->source()->isAvailableTo($user),
+        ));
+    }
+}
+```
 
 ### Migrations
 
