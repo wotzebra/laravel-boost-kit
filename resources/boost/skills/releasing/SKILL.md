@@ -99,6 +99,28 @@ git push origin master develop X.Y.Z
 
 For a hotfix: `git flow hotfix finish -m "X.Y.Z" X.Y.Z`, then the same push. Push the tag by name, not with `--tags`.
 
+### Delete the merged branches
+
+Once the push succeeded, the release or hotfix branch is merged and must be deleted, locally and on origin. First check that origin has both merges:
+
+```bash
+git fetch origin
+git merge-base --is-ancestor release/X.Y.Z origin/master && git merge-base --is-ancestor release/X.Y.Z origin/develop && echo merged
+```
+
+Then delete the branch where it still exists:
+
+```bash
+git branch -d release/X.Y.Z
+git push origin --delete release/X.Y.Z
+```
+
+- Use `hotfix/X.Y.Z` for a hotfix.
+- `git flow ... finish` usually deletes the local branch already. When it is gone, run the check against `origin/release/X.Y.Z` instead, or skip it when that is gone too.
+- The branch is only on origin when someone pushed it. When `git push origin --delete` says the ref does not exist, there is nothing to do.
+- Use `git branch -d`, never `-D`: it refuses a branch that is not merged. When it refuses, or the check does not print `merged`, stop and tell the user.
+- Only delete the branch of this release. Never delete `master`, `develop` or another branch.
+
 ## 3b. Release with bump
 
 Bump projects release straight from the default branch (`master` in most projects). There is no develop branch.
@@ -111,7 +133,7 @@ bump patch --commit --tag --push
 - Replace `patch` with `minor`, `major` or an exact version such as `1.4.0`.
 - Always pass the release type. Without one, `bump` waits for an interactive prompt.
 - Always pass `--commit --tag --push`. Without them `bump` only edits `package.json` and leaves the release uncommitted.
-- This creates the commit `release vX.Y.Z` and the tag `vX.Y.Z`, and pushes both.
+- This creates the commit `release vX.Y.Z` and the tag `vX.Y.Z`, and pushes both. No release branch is made, so there is nothing to delete afterwards.
 - When `bump` is not installed, run `npx --yes @jsdevtools/version-bump-prompt` with the same arguments.
 - When the version in `package.json` differs from the latest tag after pulling, stop and ask which one is right.
 
