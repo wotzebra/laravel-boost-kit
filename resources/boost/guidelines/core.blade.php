@@ -347,3 +347,17 @@ public function it_can_assert_that_user_can_update_its_name()
 
 - IMPORTANT: Activate `wotz-laravel-simplifier` every time you finish a feature, before it is committed or put up for review, to tidy the code that the feature changed.
 - Also activate `wotz-laravel-simplifier` as soon as the code you are writing becomes convoluted: deep nesting, long methods, conditions that are hard to follow or logic that repeats.
+
+# Pull requests
+
+## Visual proof
+
+- A pull request that changes something a person sees needs visual proof in its description: a Blade view, a Livewire, Vue or Filament component, a mail or notification, CSS or Tailwind classes, colors, icons, images, animations and interface text.
+- Record a video when the change is a flow: more than one step, a state that changes after an action (a form with its validation errors, a modal, a wizard, a drag and drop) or an animation. Record the whole flow from the first step to the result.
+- Take screenshots when the change is static: a new or changed page, component or state. Take one per state that changed (empty, filled, error, loading) and add a mobile viewport and dark mode when the change affects them.
+- For a change to an existing screen, add a screenshot of before and one of after.
+- A pull request without a visible change needs no visual proof. Do not add any.
+- Capture the proof yourself, from the running application with the final code, with `agent-browser` (`agent-browser screenshot` and `agent-browser record start`). Use test data, never data of real people.
+- Do not commit the files. Save them in a folder that git ignores.
+- Add a `Visual proof` heading to the pull request description that lists every file with one line on what it shows. `gh` can not upload files to a pull request, so tell the user where the files are and ask them to drag them into the description.
+- When the proof can not be captured (the application does not run, the screen needs access you do not have), say so under the `Visual proof` heading and tell the user. Never open the pull request as if the proof is there.

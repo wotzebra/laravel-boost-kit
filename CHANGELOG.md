@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add fuzzing-api-endpoints skill: fuzzes an endpoint against its OpenAPI specification with Schemathesis and turns every finding into a regression test, with fuzz vectors for input without a specification
 - Add interface-foundations skill: rules for accessibility, color and dark mode, layout and typography, right-to-left, interface text, icons, images, motion, privacy and humane design, based on Apple's Human Interface Guidelines foundations and the Humane by Design principles, translated to web apps
 - A contrast script in that skill that checks a pair of colors against the minimum ratios
+- A pull request that changes the interface needs visual proof: a video for a flow, screenshots for a static change
 
 ### Changed
 - Input of a user never leads to a server error; every field is limited to what the app can store
