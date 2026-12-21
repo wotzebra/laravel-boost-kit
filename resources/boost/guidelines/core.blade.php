@@ -338,6 +338,11 @@ public function it_can_assert_that_user_can_update_its_name()
 
 - IMPORTANT: Activate `authorization-policies` every time you need to create, change, invoke or test a policy or gate in the Laravel application.
 
+# Interface
+
+- IMPORTANT: Activate `interface-foundations` every time you create or change something a person sees or reads: a Blade view, a Livewire, Vue or Filament component, a form, a mail or notification, CSS or Tailwind classes, colors, icons, images, animations and interface text (labels, validation messages, policy messages, empty states, translation files).
+- Also activate `interface-foundations` when a feature collects personal data, asks for consent, sends notifications or shows a feed.
+
 # Simplifying
 
 - IMPORTANT: Activate `wotz-laravel-simplifier` every time you finish a feature, before it is committed or put up for review, to tidy the code that the feature changed.
