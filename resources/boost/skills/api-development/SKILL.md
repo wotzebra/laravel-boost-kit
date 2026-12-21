@@ -44,4 +44,8 @@ Implementing or adjusting an API endpoint involves following steps:
 - For a complex Action class or an Action class that will be used in multiple endpoints, write dedicated tests for that Action class to cover business logic and edge cases and assert in the API tests that the Action is used by mocking it with `passthru()`. That way, you can ensure that the Action is used and tested without having to repeat all the business logic tests in each API test.
 - Add dedicated tests for the Policy class to cover all authorization scenarios (use the `\Wotz\TestHelpers\MakesGateAssertions` trait). In the API tests, assert that the policy is applied and correctly handled by adding a test that mocks that the policy is allowed and a test that mocks that the policy is denied (use the `\Wotz\TestHelpers\MocksPolicies` trait).
 
+### Step 4: Fuzz the endpoint:
+
+- When the tests pass, activate the `fuzzing-api-endpoints` skill and fuzz the endpoint against the OpenAPI specification. Turn every finding into a regression test before you fix it.
+
 If during any of these steps you have questions about the OpenAPI specification, the existing codebase, or how to implement a specific feature, ask for clarification before proceeding. It's important to ensure that you have a clear understanding of the requirements and the existing codebase before making changes.

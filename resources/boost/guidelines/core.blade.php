@@ -155,6 +155,7 @@ $query->withoutGlobalScopes();
 - Always use array notation; never pipe notation. Each rule on its own line.
 - Write out the rules of every field in the `rules()` method. Do not generate rules from a list of field names, and do not share rules between form requests through a trait.
 - Use rule objects that reference the class instead of strings with table names (e.g. `Rule::exists(User::class, 'id')` instead of `'exists:users,id'`).
+- Input of a user never leads to a server error, only to a validation error. Limit every field to what the app can store and handle: `max` on strings, `min` and `max` on numbers, and rules for the items of an array.
 - Use the `propaganistas/laravel-phone` package for phone numbers: validate with its `phone` rule and store the number with its `E164PhoneNumberCast` instead of a custom accessor. Ask the user before adding the package when it is not installed.
 
 ### Form Requests
@@ -290,7 +291,7 @@ class ReportOverview
 
 - Build test data with model factories and faker, in the setup of the test class. Do not hard-code names, texts or numbers.
 - Build the payload of a request from a model that is made, not created, by its factory (e.g. `$this->newArtist = Artist::factory()->make();`) and send its fields explicitly.
-- Only use a fixed value when the value decides the outcome of the test (a boundary, a type that selects a code path) or when a random value would make the test fail now and then.
+- Only use a fixed value when the value decides the outcome of the test (a boundary, a type that selects a code path, an input that fuzzing found) or when a random value would make the test fail now and then.
 - Compare a translated text with its translation key (e.g. `__('tasks.comment_added')`), not with the literal text.
 
 @if (!isset(app(\Laravel\Boost\Support\Composer::class)->packages()['pestphp/pest']))
@@ -324,6 +325,10 @@ public function it_can_assert_that_user_can_update_its_name()
 # API Development
 
 - IMPORTANT: Activate `api-development` every time you need to implement a new API endpoint or update an existing API endpoint in the Laravel application.
+
+# Fuzzing
+
+- IMPORTANT: Activate `fuzzing-api-endpoints` every time an API endpoint is finished or changed, and when the user asks to fuzz an endpoint or to check that no input gives a server error.
 
 # Actions
 
